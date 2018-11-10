@@ -1,0 +1,1 @@
+http://blog.spinthemoose.com/2012/12/17/solid-as-an-antipattern/
