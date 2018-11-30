@@ -28,9 +28,9 @@ These objects are typically not used for transferring data between application b
 1. No setters, utilize constructor for setting state.
 1. Try to keep values private, don't make them readonly because that prevents them from being rehydrated
 1. Identify consistency boundaries; which domain objects go together.
-1. Name them using a ubiqoutous language; their name should reflect that of the business and the bounded context
+1. Name them using a ubiquitous language; their name should reflect that of the business and the bounded context
 1. Identify commands, use them as your public operations/methods.
-1. No persistance logic
+1. No persistence logic
 1. Keep in mind the _tell_, don't _ask_ principle providing encapsulation. It turns this:
 
 It turns the example below:
