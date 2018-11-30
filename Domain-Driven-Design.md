@@ -103,14 +103,14 @@ This layer is kept thin. It does not contain business rules or knowledge, but on
 It includes queries if using a CQRS approach, commands accepted by the microservice, and even the event-driven communication between microservices (integration events)
 
 ## Data Transfer Objects'
-Since the queries are performed to obtain the data needed by the client applications, the returned type can be specifically made for the clients, based on the data returned by the queries. These models, or Data Transfer Objects (DTOs), can be named _ViewModels_, _ApiModels_, _Response_, or _Request_ classes.
+Since the queries are performed to obtain the data needed by the client applications, the returned type can be specifically made for the clients, based on the data returned by the queries. These models, or Data Transfer Objects (DTOs), can be named _ViewModels_, _ApiModels_, _Response_, or _Request_, _Command_ classes.
 
 These objects are intended to carry data between layers.  This could be between the client and the server or between the UI and the domain layer, etc.
   
 1. Exposes fields or properties (getters and setters) publicly
 1. Has no logic
 1. They are only used as transfer objects between layers
-2. Aggrgate boundaries and constraints can be ignored in DTO creation
+2. Aggregate boundaries and constraints can be ignored in DTO creation
 
 > There will be cases where a domain model (an entity and value object) can be both a model itself and a DTO.  But be careful not to allow them to [seep](https://ardalis.com/your-api-and-view-models-should-not-reference-domain-models) to deeply into your wire protocal types.
 
