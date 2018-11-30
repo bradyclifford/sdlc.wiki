@@ -1,8 +1,10 @@
-# Need to Read
+# Context Mapping
 https://hackernoon.com/how-i-first-used-domain-driven-design-652814794567
 https://www.thereformedprogrammer.net/three-approaches-to-domain-driven-design-with-entity-framework-core/
 https://hackernoon.com/example-of-service-boundaries-identification-e9077c513560
 
+
+# Layers
 ![](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/media/image8.png)
 
 # [Domain Model Layer]((https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/ddd-oriented-microservice#the-domain-model-layer))
