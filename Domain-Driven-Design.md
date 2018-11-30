@@ -214,4 +214,4 @@ public interface IRepository<T> where T : IAggregateRoot
 
 ```
 
-i[](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/media/image18.png)
+![](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/media/image18.png)
