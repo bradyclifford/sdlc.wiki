@@ -1,6 +1,4 @@
-Suggested video for those interested to review and the basics to TDD.
-
-TDD: Where did it all go wrong
+## TDD: Where did it all go wrong
 https://youtu.be/EZ05e7EMOLM?t=1295
 
 Summary of the video includes the need to get back to TDD basics.  Our tests should not know about our internal implementations.  Decoupling that allows us more easily refactor.
@@ -22,3 +20,7 @@ Summary of the video includes the need to get back to TDD basics.  Our tests sho
   * Then you refactor it into patterns, clean code, remove any anti-patterns, code smells, etc.
 
 > Only writing tests to cover the implementation details when you need to better understand the refactoring of the simple implementation details when you need to better understand the refactoring of the simple implementation we start with.  But after, delete those coupled tests!
+
+# UX
+https://airbnb.design/painting-with-code/
+https://twitter.com/i/moments/994601867987619840
