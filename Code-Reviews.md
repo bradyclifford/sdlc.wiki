@@ -19,3 +19,4 @@
 - Perform expensive operations within loops?
 - Consider using arrays for collections where possible
 - [Making implicit assumptions explicit](https://enterprisecraftsmanship.com/2015/10/05/making-implicit-assumptions-explicit/)
+- Avoid [Utility Inheritance](https://enterprisecraftsmanship.com/2015/02/02/when-inheritance-is-not-an-inheritance/)
