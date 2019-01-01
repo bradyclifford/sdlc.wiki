@@ -1,4 +1,4 @@
-Great talk about OOP by Sandi Metz: https://youtu.be/XXi_FBrZQiU
+_Great talk about OOP by Sandi Metz: https://youtu.be/XXi_FBrZQiU_
 
 # Churn vs. Complexity
 
