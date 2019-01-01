@@ -1,5 +1,5 @@
 # Backends for Frontends
-https://docs.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends
+> Pending... Decompose https://docs.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends
 
 # Singleton Pattern
 This pattern ensures that a class has only one instance.  With C# you can do this by making the class a static class.  However, you need to be careful with multiple threads access the same instance.
