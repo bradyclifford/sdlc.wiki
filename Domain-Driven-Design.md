@@ -1,10 +1,20 @@
+# Overview
+* Core Domain: ...
+
+> Many of these concepts have been derived from the Microsoft's [Tackle Business Complexity in a Microservice with DDD and CQRS Patterns](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/) article.
+
+#### Resources
+* [Tackle Business Complexity in a Microservice with DDD and CQRS Patterns](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/)
+* [Creating Domain-Driven Design entity classes with Entity Framework Core](https://www.thereformedprogrammer.net/creating-domain-driven-design-entity-classes-with-entity-framework-core/)
+* [Three Approaches to DDD](https://www.thereformedprogrammer.net/three-approaches-to-domain-driven-design-with-entity-framework-core/)
+
 # Context Mapping
-https://hackernoon.com/how-i-first-used-domain-driven-design-652814794567
-https://www.thereformedprogrammer.net/three-approaches-to-domain-driven-design-with-entity-framework-core/
-https://hackernoon.com/example-of-service-boundaries-identification-e9077c513560
 
+#### Resources
+* [How I first Used DDD](https://hackernoon.com/how-i-first-used-domain-driven-design-652814794567)
+* [Service Boundary Identification](https://hackernoon.com/example-of-service-boundaries-identification-e9077c513560)
 
-# Layers
+# Domain Layers
 ![](/bradyclifford/sdlc/blob/master/images/ddd-layers.png)
 
 # [Domain Model Layer]((https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/ddd-oriented-microservice#the-domain-model-layer))
