@@ -47,16 +47,6 @@ I have seen this abused many times in the OneExchange code base where you have i
 It hides the underlying implementation.  Be careful that it doesn't become a "god" object.
 
 # Circuit Breaker
-The ability to handle failure, transient failure, to me is extremely important.  It is something I don't feel we do well at our company.  It is going to become more and more of a problem as we split our bounded contexts into smaller and smaller units of responsibilities.
-
-Because of this, I am requiring the implementation, at least with my team's ownerships, the need to constantly think of such failure.  I have created some guidelines for my developers to follow:
-https://kb.extendhealth.com/x/MISwCw
-
-In previous situations I have found myself in, I have seen great success with _Polly_, implementing retries, bulkheads, health checks and circut breakers.  
-
-My goal for my team is to allow the Ffm Micro Front-End to expect and handle failure in a way that allows it to still functional at a degraded level.
-
-# Circuit Breaker Pattern
 The _Circuit Breaker pattern_ prevents an application from performing an operation that is likely to fail.
 
 Acts just like a circuit breaker within your homes electrical wiring.  Within software, if a dependencies fails or reaches a certain threshold of failure, the circuit breaker is tripped for a certain amount of time.  
