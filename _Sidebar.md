@@ -2,11 +2,11 @@
 * [[Principles]]
   * [[SOLID]]
   * [[OOP]]
-  * [[Testing]] & [[TDD]]
+  * [[Testing]] & [TDD](Test-Driven-Development)
 * [[Patterns]]
   * [[Architectural Patterns]]
   * [[Design Patterns]]
   * [[Communication Patterns]]
-* [Domain Driven Design](/bradyclifford/sdlc/wiki/Domain-Driven-Design)
+* [Domain Driven Design](Domain-Driven-Design)
 * [[Microservices]]
 * [[Code Reviews]]
