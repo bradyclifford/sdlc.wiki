@@ -1,12 +1,12 @@
 * [[Home]]
 * [[Principles]]
   * [[SOLID]]
-  * [[OOP]]
+  * [OOP](Object-Oriented-Programming)
   * [[Testing]] & [TDD](Test-Driven-Development)
 * [[Patterns]]
   * [[Architectural Patterns]]
   * [[Design Patterns]]
   * [[Communication Patterns]]
-* [Domain Driven Design](Domain-Driven-Design)
+* [[Domain Driven Design]]
 * [[Microservices]]
 * [[Code Reviews]]
