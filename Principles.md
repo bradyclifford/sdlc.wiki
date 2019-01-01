@@ -5,6 +5,9 @@
 * Make sure you don’t expose the internals of your code base and [properly encapsulate your entities](http://enterprisecraftsmanship.com/2015/06/22/encapsulation-revisited/).
 * Try to achieve [low coupling and high cohesion](http://enterprisecraftsmanship.com/2015/09/02/cohesion-coupling-difference/) in your code base on each level. Don’t fall into the trap of destructive decoupling, though. In most cases, it is as harmful as Big Ball of Mud.
 * [Don’t repeat yourself](http://enterprisecraftsmanship.com/2015/09/11/dry-revisited/), but at the same time, don’t confuse the DRY principle with code duplication. Remember, this principle is about domain knowledge, not the text on the screen.
+  * The DRY principle is about domain knowledge.
+  * Don’t confuse adhering to DRY with getting rid of code repetition.
+  * There are cases where code duplication is perfectly fine.
 * Let your application [fail fast](http://enterprisecraftsmanship.com/2015/09/15/fail-fast-principle/). Always strive to shorten the feedback loop even if it means your software will feel less stable. With this technique in hand, such a situation won’t last long anyway.
 * Try to always [make your assumptions explicit in code](http://enterprisecraftsmanship.com/2015/10/05/making-implicit-assumptions-explicit/). Agree upon conventions clearly, don’t allow misunderstanding affect your performance.
 
