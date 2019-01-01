@@ -9,6 +9,26 @@
 - No broken windows!
 - Organize Functional Teams, just like modularized code
 
+# Good Code
+- **Maintainability**: Readability | Testability | Configurability
+- **Reusability**: DRY, the same business purpose should not be repeated
+- **Reliability**: Exception handling and cleanup (dispose) resources
+- **Extensibility**: Easy to add enhancements with minimal changes
+- **Security**
+- **Performance**
+- **Scalability**
+- **Usability**
+
+## Items to Lookout for
+- Encrypting sensitive data
+- Improper usage of `async/await`
+- Unneeded connections/queries to the database
+- Improper use of boxing, exceptions
+- Is `Disposed` called correctly
+- String concatenation used properly; possible StringBuilder swap?
+- Perform expensive operations within loops?
+- Consider using arrays for collections where possible
+
 
 
 
