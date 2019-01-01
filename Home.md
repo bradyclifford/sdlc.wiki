@@ -31,43 +31,4 @@ While .NET interfaces do represent API, i.e. something you can code against, it 
 Relationship between .NET interfaces, classes, API and implementation details:
 ![](https://lh3.googleusercontent.com/2WMOCLCb705pz5YqeRRLp-i3seT38dxSG3ajqLkKrHs=w738-h476-no)
 
-Related: [Interfaces are not Abstractions](http://blog.ploeh.dk/2010/12/02/Interfacesarenotabstractions/)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-https://twitter.com/i/moments/994601867987619840
+Related: [Interfaces are not Abstractions](/bradyclifford/sdlc/blob/master/images/interface-overload.png)
