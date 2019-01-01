@@ -17,3 +17,4 @@
 - String concatenation used properly; possible StringBuilder swap?
 - Perform expensive operations within loops?
 - Consider using arrays for collections where possible
+- [Making implicit assumptions explicit](https://enterprisecraftsmanship.com/2015/10/05/making-implicit-assumptions-explicit/)
