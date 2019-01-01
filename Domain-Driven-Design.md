@@ -5,7 +5,7 @@ https://hackernoon.com/example-of-service-boundaries-identification-e9077c513560
 
 
 # Layers
-![](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/media/image8.png)
+![](/bradyclifford/sdlc/blob/master/images/ddd-layers.png)
 
 # [Domain Model Layer]((https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/ddd-oriented-microservice#the-domain-model-layer))
 
@@ -78,7 +78,7 @@ You usually define an aggregate based on the transactions that you need. A class
 
 The purpose of an aggregate root is to ensure the consistency of the aggregate; it should be the only entry point for updates to the aggregate through methods or operations in the aggregate root class. You should make changes to entities within the aggregate only via the aggregate root. It is the aggregate’s consistency guardian, considering all the invariants and consistency rules you might need to comply with in your aggregate. If you change a child entity or value object independently, the aggregate root cannot ensure that the aggregate is in a valid state. It would be like a table with a loose leg. Maintaining consistency is the main purpose of the aggregate root.
 
-![](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/media/image10.png)
+![](/bradyclifford/sdlc/blob/master/images/ddd-aggregates.png)
 
 * Implement an empty `IAggregateRoot` interface to help distinquish between a normal entity and an aggregate
 * The `IRepository<T>` interface should be persisted in the domain model layer implementing a `IUnitOfWork`
@@ -174,14 +174,14 @@ When command handlers get complex, with too much logic, that can be a code smell
 
 As an example, you can use [FluentValidation](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/microservice-application-layer-implementation-web-api#apply-cross-cutting-concerns-when-processing-commands-with-the-behaviors-in-mediatr) library as a pipe.
 
-![](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/media/image22.png)
+![](/bradyclifford/sdlc/blob/master/images/ddd-cqrs.png)
 
 or 
 
 2. With an asynchronous message queue, in between controllers and handlers.
 ![](*https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/media/image23.png)
 
-## Command & Event Struture
+## Command & Event Structure
 A domain command and event have a simple DTO, almost.
 
 * Immutable. Includes a constructor to set the data
@@ -216,4 +216,4 @@ public interface IRepository<T> where T : IAggregateRoot
 
 ```
 
-![](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/media/image18.png)
+![](/bradyclifford/sdlc/blob/master/images/ddd-repository-pattern.png)
