@@ -1,2 +1,2 @@
-* [[Architectural Patters]]
-* [[Design Patters]]
+* [[Architectural Patterns]]
+* [[Design Patterns]]
