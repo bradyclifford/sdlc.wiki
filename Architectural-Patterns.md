@@ -1,6 +1,6 @@
 ## CQRS
 ### Command Query Responsibility Segregation Pattern
-The concept of getting away from CRUD architecture applications.  Separating out the reads from the write operations.  Not only helps with performance and scalability, but also decoupling.  By separating out the business logic into commands (writes) and de-normalizing data for reads, you only have to define your business logic in one place, the commands.  See http://kb.extendhealth.com/x/70tCBg for a small blog I wrote on it for our Marten project.
+The concept of getting away from CRUD architecture applications.  Separating out the reads from the write operations.  Not only helps with performance and scalability, but also decoupling.  By separating out the business logic into commands (writes) and de-normalizing data for reads, you only have to define your business logic in one place, the commands.
 
 > Goes really well with DDD, an event bus and event sourcing patterns
 
