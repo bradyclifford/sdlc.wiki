@@ -1,6 +1,6 @@
 # [Software Development Principles](https://enterprisecraftsmanship.com/2015/10/12/most-valuable-software-development-principles/)
 
-* [Yagni](http://enterprisecraftsmanship.com/2015/06/11/yagni-revisited/)
+* [Yagni](http://enterprisecraftsmanship.com/2015/06/11/yagni-revisited/): You aren’t gonna need it
 * Make sure you don’t expose the internals of your code base and [properly encapsulate your entities](http://enterprisecraftsmanship.com/2015/06/22/encapsulation-revisited/).
 * Try to achieve [low coupling and high cohesion](http://enterprisecraftsmanship.com/2015/09/02/cohesion-coupling-difference/) in your code base on each level. Don’t fall into the trap of destructive decoupling, though. In most cases, it is as harmful as Big Ball of Mud.
 * [Don’t repeat yourself](http://enterprisecraftsmanship.com/2015/09/11/dry-revisited/), but at the same time, don’t confuse the DRY principle with code duplication. Remember, this principle is about domain knowledge, not the text on the screen.
