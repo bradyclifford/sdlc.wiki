@@ -17,14 +17,14 @@
 # Domain Layers
 ![](/bradyclifford/sdlc/blob/master/images/ddd-layers.png)
 
-# [Domain Model Layer]((https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/ddd-oriented-microservice#the-domain-model-layer))
+## [Domain Model Layer]((https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/ddd-oriented-microservice#the-domain-model-layer))
 
 Domain model layer includes:
 * Repository contracts (interfaces) that are the infrastructure requirements of your domain model
 
 > See [Implementing a domain model architecture in .NET Core](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/net-core-microservice-domain-model) 
 
-## Domain Model
+### Domain Model
 Objects containing data which are directly tied to it and encapsulates operations (domain behavior logic) to make sure once created, it will never find itself in an invalid state.
 
 **Related**:
@@ -33,7 +33,7 @@ Objects containing data which are directly tied to it and encapsulates operation
 * [DTO vs Value Object](https://enterprisecraftsmanship.com/2015/04/13/dto-vs-value-object-vs-poco/) & [DTO vs Domain Models](http://www.carlosble.com/2015/05/dto-vs-domain-models/comment-page-1/)
 * [FunctionalExtensions](https://github.com/vkhorikov/CSharpFunctionalExtensions)
 
-These objects are typically not used for transferring data between application boundaries (i.e. client and server, bounded countext).
+These objects are typically not used for transferring data between application boundaries (i.e. client and server, bounded context).
 
 1. No setters, utilize constructor for setting state.
 1. Try to keep values private, don't make them readonly because that prevents them from being rehydrated
@@ -52,17 +52,17 @@ if (personObject.IsMale()) { ... }
 
 > Persist these classes under a new project and namespace called something like Ffm.Entities, organizing them using folders name as boundaries.  This will help in encouraging good behavior as well with developers; not to mix DTOs with the Domain Model.
 
-#### Note
+##### Note
 `IEquatable` doesn't provide any additional value here. The main use case for this interface is structs: it allows you to avoid unnecessary boxing/unboxing operations. Reference types can just use basic `Equals(object)` method.
 
-### Domain Objects (Entities)
+#### Domain Objects (Entities)
 1. Has an identity
 1. Use the same unified identifier type across the whoe bounded context for simplicity
 1. Compared by Id, not by value in most cases
 1. Inherits a `BaseEntity` [interface/abstract class](https://enterprisecraftsmanship.com/2014/11/08/domain-object-base-class/) that defines a public `T Id` property and assists with equality comparisions
 1. Try to extract common logic to a _Value Object_ instead
 
-### Value Objects
+#### Value Objects
 ###### [Anemic Domain Model](https://martinfowler.com/bliki/AnemicDomainModel.html)
 
 Question? Do value objects contain extensive behavior logic?  Or should those reside within entities?
@@ -83,7 +83,7 @@ However, in an application for an electric power utility company, the customer a
 
 > Value objects are hard to manage in relational databases and ORMs like EF, whereas in document oriented databases they are easier to implement and use.
 
-### [Aggregates](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/microservice-domain-model#the-aggregate-root-or-root-entity-pattern)
+#### [Aggregates](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/microservice-domain-model#the-aggregate-root-or-root-entity-pattern)
 You usually define an aggregate based on the transactions that you need. A classic example is an order that also contains a list of order items. An order item will usually be an entity. But it will be a child entity within the order aggregate, which will also contain the order entity as its root entity, typically called an aggregate root.
 
 The purpose of an aggregate root is to ensure the consistency of the aggregate; it should be the only entry point for updates to the aggregate through methods or operations in the aggregate root class. You should make changes to entities within the aggregate only via the aggregate root. It is the aggregate’s consistency guardian, considering all the invariants and consistency rules you might need to comply with in your aggregate. If you change a child entity or value object independently, the aggregate root cannot ensure that the aggregate is in a valid state. It would be like a table with a loose leg. Maintaining consistency is the main purpose of the aggregate root.
@@ -99,20 +99,52 @@ public interface IRepository<T> where T : IAggregateRoot
 }
 ```
 
-### Domain Model Validation
+#### Domain Model Validation
 Domain model is best kept lean with the use of exceptions in your entity’s behavior methods, or by implementing the _Specification_ and _Notification_ patterns to enforce validation rules.
 
 Data annotations and the IValidatableObject interface can still be used for model validation during model binding, prior to the controller’s actions invocation as usual, but that model is meant to be a ViewModel or DTO and that’s an MVC or API concern not a domain model concern.
 
 Use two-step validation. Use field-level validation on your command Data Transfer Objects (DTOs) and domain-level validation inside your entities. You can do this by returning a result object instead exceptions in order to make it easier to deal with the validation errors.
 
-# [Application Layer](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/ddd-oriented-microservice#the-application-layer)
+## [Infrastructure Layer](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/ddd-oriented-microservice#the-application-layer)
+The infrastructure layer is how the data that is initially held in domain entities (in memory) is persisted in databases or another persistent store.
+
+* Third-Party resources, like other Apis, also live within this layer
+
+> You must keep the domain model entity classes agnostic from the infrastructure that you use to persist data!
+
+#### Separated Interface Pattern
+Separated Interface pattern enables the application layer (in this case, the Web API project for the microservice) to have a dependency on the requirements defined in the domain model, but not a direct dependency to the infrastructure/persistence layer. In addition, you can use Dependency Injection to isolate the implementation, which is implemented in the infrastructure/ persistence layer using repositories.
+
+### [Repository Pattern](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/infrastructure-persistence-layer-design)
+* Define one repository per aggregate
+* Updating, aggregate must use its repository, however it is ok to query the database through other channels
+* Use dapper for simple SQL statements in querying, outside of repositories; much more flexible and aren't retricted by the rules from aggregates
+
+One aggregate root per repository
+```
+public interface IOrderRepository : IRepository<Order>
+{
+    Order Add(Order order);
+    // ...
+}
+
+public interface IRepository<T> where T : IAggregateRoot
+{
+    //....
+}
+
+```
+
+![](/bradyclifford/sdlc/blob/master/images/ddd-repository-pattern.png)
+
+## [Application Layer](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/ddd-oriented-microservice#the-application-layer)
 
 This layer is kept thin. It does not contain business rules or knowledge, but only coordinates tasks and delegates work to collaborations of domain objects in the next layer down.   
 
 It includes queries if using a CQRS approach, commands accepted by the microservice, and even the event-driven communication between microservices (integration events)
 
-## Data Transfer Objects'
+### Data Transfer Objects
 Since the queries are performed to obtain the data needed by the client applications, the returned type can be specifically made for the clients, based on the data returned by the queries. These models, or Data Transfer Objects (DTOs), can be named _ViewModels_, _ApiModels_, _Response_, or _Request_, _Command_ classes.
 
 These objects are intended to carry data between layers.  This could be between the client and the server or between the UI and the domain layer, etc.
@@ -124,11 +156,11 @@ These objects are intended to carry data between layers.  This could be between 
 
 > There will be cases where a domain model (an entity and value object) can be both a model itself and a DTO.  But be careful not to allow them to [seep](https://ardalis.com/your-api-and-view-models-should-not-reference-domain-models) to deeply into your wire protocal types.
 
-**Related**:
-* [Use ViewModels independent from domain mode contraints](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/cqrs-microservice-reads#use-viewmodels-specifically-made-for-client-apps-independent-from-domain-model-constraints)
+##### Related
+* [Use ViewModels independent from domain mode constraints](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/cqrs-microservice-reads#use-viewmodels-specifically-made-for-client-apps-independent-from-domain-model-constraints)
 * [Api & View Models should not reference domain models](https://ardalis.com/your-api-and-view-models-should-not-reference-domain-models)
 
-### Transform between Domain / Value Object and DTO
+#### Transform between Domain / Value Object and DTO
 Since DTOs can not contain behavior, one would assume the transform logic would need to live within the domain/value object.  Do not do this.  We do not want to couple such logic with the object.
 
 The alternative to deserializing your domain entities is actually to create another kind of DTO. A sort of command object that you feed to an entity factory class in your domain. The approach results in a bunch of extra code an potential for bugs just to maintain a "pure" domain model.
@@ -139,11 +171,11 @@ The alternative to deserializing your domain entities is actually to create anot
 
 > If you want to specify response types for Swagger, you need to use explicit DTO classes as the return type. Therefore, predefined DTO classes allow you to offer richer information from Swagger. That improves the API documentation and compatibility when consuming an API.
 
-Related:
+##### Related:
 * [Dynamic versus static DTOs](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/cqrs-microservice-reads#dynamic-versus-static-viewmodels)
 * [Domain Entity Mapping](http://www.carlosble.com/2015/05/dto-vs-domain-models/comment-page-1/)
 
-## [Domain Event](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/domain-events-design-implementation#what-is-a-domain-event)
+### [Domain Event](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/domain-events-design-implementation#what-is-a-domain-event)
 Event is something that happened in the past.  A Command is something that is happening.
 
 Using domain events makes the concept explicit, because there is a `DomainEvent` and at least one `DomainEventHandler` involved.  Domain events help express, explicitly, the domain rules, based in the ubiquitous language provided by the domain experts. Domain events also enable a better separation of concerns among classes within the same domain.
@@ -166,7 +198,7 @@ Domain events are similar to messaging-style events, using AMPQ, a message is al
 1. Create and send a related integration event to the event bus to propagate states across microservices or trigger external actions like sending an email to the buyer.
 1. Handle other side effects
 
-## [Command and Command Handler Pattern](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/microservice-application-layer-implementation-web-api#implement-the-command-and-command-handler-patterns)
+### [Command and Command Handler Pattern](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/microservice-application-layer-implementation-web-api#implement-the-command-and-command-handler-patterns)
 
 * Command handlers are only processed _once_ (only one consumer handler of the command; single reciever), while event handlers can process zero to many
 * Try to make commands idempotent
@@ -191,39 +223,7 @@ or
 2. With an asynchronous message queue, in between controllers and handlers.
 ![](*https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/media/image23.png)
 
-## Command & Event Structure
+### Command & Event Structure
 A domain command and event have a simple DTO, almost.
 
 * Immutable. Includes a constructor to set the data
-
-# [Infrustructure Layer](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/ddd-oriented-microservice#the-application-layer)
-The infrastructure layer is how the data that is initially held in domain entities (in memory) is persisted in databases or another persistent store.
-
-* Third-Party resources, like other Apis, also live within this layer
-
-> You must keep the domain model entity classes agnostic from the infrastructure that you use to persist data!
-
-#### Seperated Interface Pattern
-Separated Interface pattern enables the application layer (in this case, the Web API project for the microservice) to have a dependency on the requirements defined in the domain model, but not a direct dependency to the infrastructure/persistence layer. In addition, you can use Dependency Injection to isolate the implementation, which is implemented in the infrastructure/ persistence layer using repositories.
-
-## [Repository Pattern](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/infrastructure-persistence-layer-design)
-* Define one repository per aggregate
-* Updating, aggregate must use its repository, however it is ok to query the database through other channels
-* Use dapper for simple SQL statements in querying, outside of repositories; much more flexible and aren't retricted by the rules from aggregates
-
-One aggregate root per repository
-```
-public interface IOrderRepository : IRepository<Order>
-{
-    Order Add(Order order);
-    // ...
-}
-
-public interface IRepository<T> where T : IAggregateRoot
-{
-    //....
-}
-
-```
-
-![](/bradyclifford/sdlc/blob/master/images/ddd-repository-pattern.png)
