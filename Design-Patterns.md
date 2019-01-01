@@ -11,12 +11,6 @@ This pattern works well with database stores.  You only want on instance during 
 
 In the majority of other cases you will want to utilize a transient instance.
 
-#### Where have you seen this pattern used/abused in our systems?
-This pattern has been used in our SQL and Marten database connections.  Also used with Factory classes.
-
-* [OneExchange Marten Document Store](http://github.extendhealth.com/extend-health/one-exchange/blob/master/src/ExtendHealth.OneExchange/Infrastructure/Marten/OneExchangeMartenRegistry.cs#L16)
-* [Household Service Database Factory](http://github.extendhealth.com/extend-health/household-management/blob/master/src/HouseholdManagement.Web/Startup.cs#L124)
-
 # Factory
 We can speak to 2 types of patterns here.  _Factory Method_ and _Abstract Factory_. I have seen this pattern implemented in various was.  To be a factory method, it requires subclassing.  An abstract factory, are usually implemented with factory methods.
 
@@ -33,10 +27,6 @@ Use as a standard way to create objects when different instantiations could be r
 - Makes a design more customizable and only a little more complicated
 - Can return the same instance multiple times
 - Allows you to swap out what is returned without changing the consumption of that instantiation
-
-#### Where have you seen this pattern used/abused in our systems?
-I have only had to use it's basic form here at this company.  A class is defined which is added as a singleton to the service register.  When a new instance is needed, the factory classes generation method is invoked.
-* [Household Service Database Factory](http://github.extendhealth.com/extend-health/household-management/blob/master/src/HouseholdManagement.Web/Startup.cs#L124)
 
 # Facade
 I see a facade as a single class that can represents a larger subsystem.  The tip of the iceberg, doesn't add any functionality.  It provides an interface, or should I say a higher level interface.
