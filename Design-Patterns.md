@@ -1,1 +1,57 @@
+# Backends for Frontends
 https://docs.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends
+
+# Singleton Pattern
+This pattern ensures that a class has only one instance.  With C# you can do this by making the class a static class.  However, you need to be careful with multiple threads access the same instance.
+
+Another way to use a singleton is via an IoC container.  Allowing the framework to handle the singleton for you.
+
+#### When to use the pattern? When not to?
+This pattern works well with database stores.  You only want on instance during the Http request.  That way, you can adhere to the _Unit of Work_ pattern.  It will only persist all the changes made during that transaction after the request and its response are complete.
+
+In the majority of other cases you will want to utilize a transient instance.
+
+#### Where have you seen this pattern used/abused in our systems?
+This pattern has been used in our SQL and Marten database connections.  Also used with Factory classes.
+
+* [OneExchange Marten Document Store](http://github.extendhealth.com/extend-health/one-exchange/blob/master/src/ExtendHealth.OneExchange/Infrastructure/Marten/OneExchangeMartenRegistry.cs#L16)
+* [Household Service Database Factory](http://github.extendhealth.com/extend-health/household-management/blob/master/src/HouseholdManagement.Web/Startup.cs#L124)
+
+# Factory
+We can speak to 2 types of patterns here.  _Factory Method_ and _Abstract Factory_. I have seen this pattern implemented in various was.  To be a factory method, it requires subclassing.  An abstract factory, are usually implemented with factory methods.
+
+The theory is that the `new` operator should only be used within a factory and not scattered throughout your code.  This pattern forces encapsulation and allows an object to be requested without coupling to the act of creation.
+
+With a _Factory Method_, you define a virtual constructor within a superclass but let subclasses decide how to instantiate.
+
+> Factory method is creation through inheritance while prototype is creation through delegation.  You usually see the factory method evolve into an Abstract Factory, Prototype or Builder pattern.
+
+#### When to use the pattern? When not to?
+Use as a standard way to create objects when different instantiations could be returned.  If you see a switch or if statement that returns a new object type, you should encapsulate that in a factory.  But if the object instantiation will most likely never change, don't.
+
+#### What are the tradeoffs of using the pattern (strengths and weaknesses)?
+- Makes a design more customizable and only a little more complicated
+- Can return the same instance multiple times
+- Allows you to swap out what is returned without changing the consumption of that instantiation
+
+#### Where have you seen this pattern used/abused in our systems?
+I have only had to use it's basic form here at this company.  A class is defined which is added as a singleton to the service register.  When a new instance is needed, the factory classes generation method is invoked.
+* [Household Service Database Factory](http://github.extendhealth.com/extend-health/household-management/blob/master/src/HouseholdManagement.Web/Startup.cs#L124)
+
+# Facade
+I see a facade as a single class that can represents a larger subsystem.  The tip of the iceberg, doesn't add any functionality.  It provides an interface, or should I say a higher level interface.
+
+> Facade deals with interfaces, not implementation
+
+The _facade_ pattern is different from the _adapter_ pattern because it defines a new interface instead of using an old interface.
+
+#### When to use the pattern? When not to?
+The facade pattern is appropriate to use when you have a complex system that you need to expose to consumers in a simplified way.
+
+As all patterns, doesn't over use.  There are causes where you should just use the initial interface to lesson complexity or confusion.
+
+#### Where have you seen this pattern used/abused in our systems?
+I have seen this abused many times in the OneExchange code base where you have interfaces wrapped by interfaces.  It makes it difficult to follow and understand the underlining implementation.
+
+#### What are the maintenance concerns with utilizing this pattern, both during development and when reading the code?
+It hides the underlying implementation.  Be careful that it doesn't become a "god" object.
