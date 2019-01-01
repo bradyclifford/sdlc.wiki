@@ -31,7 +31,7 @@ Objects containing data which are directly tied to it and encapsulates operation
 * [Domain Model Layer](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/ddd-oriented-microservice#the-domain-model-layer)
 * [DDD Domain Model](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/microservice-domain-model)
 * [DTO vs Value Object](https://enterprisecraftsmanship.com/2015/04/13/dto-vs-value-object-vs-poco/) & [DTO vs Domain Models](http://www.carlosble.com/2015/05/dto-vs-domain-models/comment-page-1/)
-* [FunctionalExtensions](https://github.com/vkhorikov/CSharpFunctionalExtensions)
+* [Functional Extensions](https://github.com/vkhorikov/CSharpFunctionalExtensions)
 
 These objects are typically not used for transferring data between application boundaries (i.e. client and server, bounded context).
 
@@ -41,6 +41,7 @@ These objects are typically not used for transferring data between application b
 1. Name them using a ubiquitous language; their name should reflect that of the business and the bounded context
 1. Identify commands, use them as your public operations/methods.
 1. No persistence logic
+1. If a class or interface is not a part of your _ubiquitous language_, you shouldn’t introduce it in your domain model; avoid [utility interfaces](https://enterprisecraftsmanship.com/2015/02/02/when-inheritance-is-not-an-inheritance/)
 1. Keep in mind the _tell_, don't _ask_ principle providing encapsulation. It turns this:
 
 It turns the example below:
