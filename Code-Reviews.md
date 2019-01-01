@@ -9,6 +9,7 @@
 - **Usability**
 
 ## Items to Lookout for
+- [Code Smells](https://deviq.com/code-smells/)
 - Encrypting sensitive data
 - Improper usage of `async/await`
 - Unneeded connections/queries to the database
