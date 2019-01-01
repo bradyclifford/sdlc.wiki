@@ -1,6 +1,6 @@
-From Uncle Bob:
+_From Uncle Bob:_
 
-# SOLID Principle
+# SOLID Principles
 ### S: Single Responsibility.  
 This applies to the smallest method up to a bounded context.  There should only be one reason for a context to change.  Should have a single responsibility.  Now you don't wan to swing that pendulum to far.  Responsibility doesn't mean it does one thing.  But rather, it has one responsibility.
 
