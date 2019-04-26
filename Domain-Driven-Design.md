@@ -198,7 +198,22 @@ The alternative to deserializing your domain entities is actually to create anot
 * [Dynamic versus static DTOs](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/cqrs-microservice-reads#dynamic-versus-static-viewmodels)
 * [Domain Entity Mapping](http://www.carlosble.com/2015/05/dto-vs-domain-models/comment-page-1/)
 
+### Are CQRS Commands part of the Domain Model?
+So, are CQRS commands part of the domain model? They are. Here’s the onion architecture diagram as an example:
+![](https://i1.wp.com/enterprisecraftsmanship.com/wp-content/uploads/2019/01/1.png?w=868)
+
+Commands belong to the core domain (just like domain events). They play an important role in the CQRS architecture – they explicitly represent what the clients can do with the application. Just like events represent what the outcome of those actions could be.
+
+Commands and events are two ends of the same stick, they reside at the same abstraction level. Commands are what triggers a reaction in the domain model. And events are the result of that reaction.
+
+![](https://i0.wp.com/enterprisecraftsmanship.com/wp-content/uploads/2019/01/2.png?w=713)
+
+By the way, queries are not on these diagrams because they don’t belong to the onion architecture. Domain modeling is for writes, not reads. Reading data is simple, you don’t need DDD to do that.
+
+> See [Are CQRS Commands part of the Domain Model?](https://enterprisecraftsmanship.com/2019/01/31/cqrs-commands-part-domain-model/) 
+
 ### [Domain Event](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/domain-events-design-implementation#what-is-a-domain-event)
+
 Event is something that happened in the past.  A Command is something that is happening.
 
 Using domain events makes the concept explicit, because there is a `DomainEvent` and at least one `DomainEventHandler` involved.  Domain events help express, explicitly, the domain rules, based in the ubiquitous language provided by the domain experts. Domain events also enable a better separation of concerns among classes within the same domain.
