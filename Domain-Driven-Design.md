@@ -1,12 +1,21 @@
 # Overview
-* Core Domain: ...
+* Core Domain: strategic advantage and differentiate us from competitors; so critical and fundamental to the business that it gives you a competitive advantage.
 
-> Many of these concepts have been derived from the Microsoft's [Tackle Business Complexity in a Microservice with DDD and CQRS Patterns](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/) article.
+### Identify a Core Domain
+1. What makes the system worth writing?
+1. Why not buy it off the shelf?
+1. Why not outsource it?
+
+> Many of these concepts have been derived from Microsoft's [Tackle Business Complexity in a Microservice with DDD and CQRS Patterns](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/) article.
 
 #### Resources
 * [Tackle Business Complexity in a Microservice with DDD and CQRS Patterns](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/)
 * [Creating Domain-Driven Design entity classes with Entity Framework Core](https://www.thereformedprogrammer.net/creating-domain-driven-design-entity-classes-with-entity-framework-core/)
 * [Three Approaches to DDD](https://www.thereformedprogrammer.net/three-approaches-to-domain-driven-design-with-entity-framework-core/)
+- [Jonathan Oliver - DDD Strategic Design](https://blog.jonathanoliver.com/ddd-strategic-design-core-supporting-and-generic-subdomains/)
+
+# Definitions
+- Invariant: a function, quantity, or property which remains unchanged when a specified transformation is applied.
 
 # Context Mapping
 
@@ -228,3 +237,30 @@ or
 A domain command and event have a simple DTO, almost.
 
 * Immutable. Includes a constructor to set the data
+
+# When to extract logic into domain model?
+You can notice a pattern in most code bases that adhere to such a guideline. Their execution flow goes as follows:
+
+- Prepare all information needed for a business operation: load participating entities from the database and retrieve any required data from other external sources.
+- Execute the operation. The operation consists of one or more business decisions made by the domain model. Those decisions result in either changing the model’s state, generating some artifacts (amountWithCommission value in the sample above), or both.
+- Apply the results of the operation to the outside world.
+Only the 1st and the 3rd steps involve the work with external dependencies. The 2nd step is closed under the data retrieved in the first step. The arguments it accepts and the output it generates consist of entities, value objects, and primitive types only.
+
+Note that in simple CRUD applications, there’s no 2nd step because there are no decisions to make. In this case, all operations can be performed solely by application services, no need to delegate them to a domain model. In fact, there can be no rich domain model whatsoever. An anemic domain model would work just fine in such situations.
+
+- Domain services carry domain knowledge; application services don’t (ideally).
+- Domain services hold domain logic that doesn’t naturally fit entities and value objects.
+- Introduce domain services when you see that some logic cannot be attributed to an entity/value object because that would break their isolation.
+
+> [Domain Services vs Application Services](https://enterprisecraftsmanship.com/2016/09/08/domain-services-vs-application-services/)
+
+# What is Domain Logic
+While the application services layer can contain quite a lot of code, none of it should be about making any business-critical decisions.
+
+- Domain logic (aka business logic, business rules, and domain knowledge) is the logic that makes business-critical decisions.
+- All other types of logic orchestrate the decisions made by the domain model and transform them into side-effects: save them to the data store, show to the user, or pass to 3rd-party services.
+- It’s important to separate domain logic from other types of logic as it helps keep the overall code base simpler.
+
+_ Example [GitHub DDDInAction](https://github.com/vkhorikov/DddInAction/blob/85e9f26a18180d15d10a7ee63eea309ff2eea75f/DddInPractice.UI/Atms/AtmViewModel.cs)
+
+> [What is Domain Logic](https://enterprisecraftsmanship.com/2016/08/25/what-is-domain-logic/)
