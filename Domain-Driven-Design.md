@@ -8,6 +8,10 @@
 
 > Many of these concepts have been derived from Microsoft's [Tackle Business Complexity in a Microservice with DDD and CQRS Patterns](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/) article.
 
+### Within .Net Core Application
+There are also layers within a .Net Core Application.
+![](https://i1.wp.com/enterprisecraftsmanship.com/wp-content/uploads/2019/01/1.png?w=868)
+
 #### Resources
 * [Tackle Business Complexity in a Microservice with DDD and CQRS Patterns](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/)
 * [Creating Domain-Driven Design entity classes with Entity Framework Core](https://www.thereformedprogrammer.net/creating-domain-driven-design-entity-classes-with-entity-framework-core/)
@@ -25,7 +29,6 @@
 
 # Domain Layers
 ![](/bradyclifford/sdlc/blob/master/images/ddd-layers.png)
-![](https://i1.wp.com/enterprisecraftsmanship.com/wp-content/uploads/2019/01/1.png?w=868)
 
 ## [Domain Model Layer]((https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/ddd-oriented-microservice#the-domain-model-layer))
 
