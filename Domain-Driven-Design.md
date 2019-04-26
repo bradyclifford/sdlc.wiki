@@ -25,6 +25,7 @@
 
 # Domain Layers
 ![](/bradyclifford/sdlc/blob/master/images/ddd-layers.png)
+![](https://i1.wp.com/enterprisecraftsmanship.com/wp-content/uploads/2019/01/1.png?w=868)
 
 ## [Domain Model Layer]((https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/ddd-oriented-microservice#the-domain-model-layer))
 
@@ -199,8 +200,7 @@ The alternative to deserializing your domain entities is actually to create anot
 * [Domain Entity Mapping](http://www.carlosble.com/2015/05/dto-vs-domain-models/comment-page-1/)
 
 ### Are CQRS Commands part of the Domain Model?
-So, are CQRS commands part of the domain model? They are. Here’s the onion architecture diagram as an example:
-![](https://i1.wp.com/enterprisecraftsmanship.com/wp-content/uploads/2019/01/1.png?w=868)
+So, are CQRS commands part of the domain model? They are.
 
 Commands belong to the core domain (just like domain events). They play an important role in the CQRS architecture – they explicitly represent what the clients can do with the application. Just like events represent what the outcome of those actions could be.
 
