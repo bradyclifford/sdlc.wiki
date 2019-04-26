@@ -238,7 +238,34 @@ A domain command and event have a simple DTO, almost.
 
 * Immutable. Includes a constructor to set the data
 
-# When to extract logic into domain model?
+# Domain Model Isolation
+Domain model isolation brings two benefits: it reduces code complexity and enables better testability.
+
+![](*https://i0.wp.com/i.imgur.com/XQh0xYX.png?resize=467%2C225)
+
+An isolated domain model is a closed one. *All operations on the domain model should be closed under its entities and value objects*. In other words, the arguments of those operations, be they explicit or implicit, and their return values should only consist of primitive types or the domain classes themselves.
+
+Isolation is only applicable to _entities_ and _value objects_. They are the heart of any domain model.
+
+The relationship between Person and Address is fine and doesn’t contradict the concept of domain model isolation. However, you can also see that the Person entity refers to the corresponding repository, and the Address value object uses a location API. Both of these two classes are gateways to the external world, and thus interactions with them break the domain model’s isolation.
+
+![](*https://i2.wp.com/i.imgur.com/NQz3f5H.png?resize=350%2C346)
+The relations you see on this diagram point upwards, from the inner core of the onion to the external layers. At the same time, the onion architecture tells us that all communications should go in the backward direction only, from the upper layers to the inner ones. Violation of this guideline tells us that the domain model is leaking.
+
+> See [Domain Model Isolation - Vladimir](https://enterprisecraftsmanship.com/2016/09/01/domain-model-isolation/)
+
+## What is domain Logic
+While the application services layer can contain quite a lot of code, none of it should be about making any business-critical decisions.
+
+- Domain logic (aka business logic, business rules, and domain knowledge) is the logic that makes business-critical decisions.
+- All other types of logic orchestrate the decisions made by the domain model and transform them into side-effects: save them to the data store, show to the user, or pass to 3rd-party services.
+- It’s important to separate domain logic from other types of logic as it helps keep the overall code base simpler.
+
+_Example of domain logic in action [GitHub DDDInAction](https://github.com/vkhorikov/DddInAction/blob/85e9f26a18180d15d10a7ee63eea309ff2eea75f/DddInPractice.UI/Atms/AtmViewModel.cs)_.
+
+> See [What is Domain Logic - Vladimir](https://enterprisecraftsmanship.com/2016/08/25/what-is-domain-logic/)
+
+## When to extract logic into domain model?
 You can notice a pattern in most code bases that adhere to such a guideline. Their execution flow goes as follows:
 
 - Prepare all information needed for a business operation: load participating entities from the database and retrieve any required data from other external sources.
@@ -252,15 +279,4 @@ Note that in simple CRUD applications, there’s no 2nd step because there are n
 - Domain services hold domain logic that doesn’t naturally fit entities and value objects.
 - Introduce domain services when you see that some logic cannot be attributed to an entity/value object because that would break their isolation.
 
-> [Domain Services vs Application Services](https://enterprisecraftsmanship.com/2016/09/08/domain-services-vs-application-services/)
-
-# What is Domain Logic
-While the application services layer can contain quite a lot of code, none of it should be about making any business-critical decisions.
-
-- Domain logic (aka business logic, business rules, and domain knowledge) is the logic that makes business-critical decisions.
-- All other types of logic orchestrate the decisions made by the domain model and transform them into side-effects: save them to the data store, show to the user, or pass to 3rd-party services.
-- It’s important to separate domain logic from other types of logic as it helps keep the overall code base simpler.
-
-_ Example [GitHub DDDInAction](https://github.com/vkhorikov/DddInAction/blob/85e9f26a18180d15d10a7ee63eea309ff2eea75f/DddInPractice.UI/Atms/AtmViewModel.cs)
-
-> [What is Domain Logic](https://enterprisecraftsmanship.com/2016/08/25/what-is-domain-logic/)
+> See [Domain Services vs Application Services - Vladimir](https://enterprisecraftsmanship.com/2016/09/08/domain-services-vs-application-services/)
