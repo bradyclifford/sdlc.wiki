@@ -210,6 +210,30 @@ Commands and events are two ends of the same stick, they reside at the same abst
 
 By the way, queries are not on these diagrams because they don’t belong to the onion architecture. Domain modeling is for writes, not reads. Reading data is simple, you don’t need DDD to do that.
 
+Commands should not be used as DTOs
+```
+public IActionResult EditPersonalInfo([FromBody] StudentPersonalInfoDto dto)
+{
+    var command = new EditPersonalInfoCommand
+    {
+        Email = dto.Email, Name = dto.Name, Id = id
+    };
+    var handler = new EditPersonalInfoCommandHandler(_unitOfWork);
+    Result result = handler.Handle(command);
+
+    return result.IsSuccess ? Ok() : Error(result.Error);
+}
+```
+
+- Commands are part of the core domain model. Just like events
+- Commands represent what the clients can do with the application. Just like events represent what the outcome of those actions could be
+- Commands are what triggers a reaction in the domain model. Events are the result of that reaction
+- Commands follow the push model. Events – the pull one
+- Have both commands and DTOs by default
+- View commands as serializable method calls
+- View DTOs as data contracts that help you achieve backward compatibility
+- You can use commands in place of DTOs if you don’t need backward compatibility
+
 > See [Are CQRS Commands part of the Domain Model?](https://enterprisecraftsmanship.com/2019/01/31/cqrs-commands-part-domain-model/) 
 
 ### [Domain Event](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/domain-events-design-implementation#what-is-a-domain-event)
