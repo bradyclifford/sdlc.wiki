@@ -17,6 +17,7 @@ There are also layers within a .Net Core Application.
 * [Creating Domain-Driven Design entity classes with Entity Framework Core](https://www.thereformedprogrammer.net/creating-domain-driven-design-entity-classes-with-entity-framework-core/)
 * [Three Approaches to DDD](https://www.thereformedprogrammer.net/three-approaches-to-domain-driven-design-with-entity-framework-core/)
 - [Jonathan Oliver - DDD Strategic Design](https://blog.jonathanoliver.com/ddd-strategic-design-core-supporting-and-generic-subdomains/)
+- [Identify Domain Model Boundaries](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/architect-microservice-container-applications/identify-microservice-domain-model-boundaries)
 
 # Definitions
 - Invariant: a function, quantity, or property which remains unchanged when a specified transformation is applied.
@@ -310,7 +311,7 @@ The relationship between Person and Address is fine and doesn’t contradict the
 
 The relations you see on this diagram point upwards, from the inner core of the onion to the external layers. At the same time, the onion architecture tells us that all communications should go in the backward direction only, from the upper layers to the inner ones. Violation of this guideline tells us that the domain model is leaking.
 
-> See [Domain Model Isolation - Vladimir](https://enterprisecraftsmanship.com/2016/09/01/domain-model-isolation/)
+> See [Domain Model Isolation - Vladimir](https://enterprisecraftsmanship.com/2016/09/01/domain-model-isolation/) & [Identify Domain Model Boundaries](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/architect-microservice-container-applications/identify-microservice-domain-model-boundaries)
 
 ## What is domain Logic
 While the application services layer can contain quite a lot of code, none of it should be about making any business-critical decisions.
