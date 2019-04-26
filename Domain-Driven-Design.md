@@ -41,7 +41,10 @@ If you need to tackle the complexity of a domain that has a lot of ever-changing
 
 > For details, see [Microsofts: Rich Domain Model Vs. Anemic](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/microservice-domain-model#rich-domain-model-versus-anemic-domain-model)
 
-# Domain Layers
+# Domain Layer
+Eric Evans's from book Domain Driven Design:
+> Responsible for representing concepts of the business, information about the business situation, and business rules. State that reflects the business situation is controlled and used here, even though the technical details of storing it are delegated to the infrastructure. This layer is the heart of business software.
+
 ![](/bradyclifford/sdlc/blob/master/images/ddd-layers.png)
 
 ## [Domain Model Layer]((https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/ddd-oriented-microservice#the-domain-model-layer))
@@ -180,6 +183,9 @@ public interface IRepository<T> where T : IAggregateRoot
 ![](/bradyclifford/sdlc/blob/master/images/ddd-repository-pattern.png)
 
 ## [Application Layer](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/ddd-oriented-microservice#the-application-layer)
+
+Eric Evans's from book Domain Driven Design:
+> Defines the jobs the software is supposed to do and directs the expressive domain objects to work out problems. The tasks this layer is responsible for are meaningful to the business or necessary for interaction with the application layers of other systems. This layer is kept thin. It does not contain business rules or knowledge, but only coordinates tasks and delegates work to collaborations of domain objects in the next layer down. It does not have state reflecting the business situation, but it can have state that reflects the progress of a task for the user or the program.
 
 This layer is kept thin. It does not contain business rules or knowledge, but only coordinates tasks and delegates work to collaborations of domain objects in the next layer down.   
 
