@@ -231,7 +231,7 @@ As an example, you can use [FluentValidation](https://docs.microsoft.com/en-us/d
 or 
 
 2. With an asynchronous message queue, in between controllers and handlers.
-![](*https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/media/image23.png)
+![](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/media/image23.png)
 
 ### Command & Event Structure
 A domain command and event have a simple DTO, almost.
@@ -241,7 +241,7 @@ A domain command and event have a simple DTO, almost.
 # Domain Model Isolation
 Domain model isolation brings two benefits: it reduces code complexity and enables better testability.
 
-![](*https://i0.wp.com/i.imgur.com/XQh0xYX.png?resize=467%2C225)
+![](https://i0.wp.com/i.imgur.com/XQh0xYX.png?resize=467%2C225)
 
 An isolated domain model is a closed one. *All operations on the domain model should be closed under its entities and value objects*. In other words, the arguments of those operations, be they explicit or implicit, and their return values should only consist of primitive types or the domain classes themselves.
 
@@ -249,7 +249,7 @@ Isolation is only applicable to _entities_ and _value objects_. They are the hea
 
 The relationship between Person and Address is fine and doesn’t contradict the concept of domain model isolation. However, you can also see that the Person entity refers to the corresponding repository, and the Address value object uses a location API. Both of these two classes are gateways to the external world, and thus interactions with them break the domain model’s isolation.
 
-![](*https://i2.wp.com/i.imgur.com/NQz3f5H.png?resize=350%2C346)
+![](https://i2.wp.com/i.imgur.com/NQz3f5H.png?resize=350%2C346)
 The relations you see on this diagram point upwards, from the inner core of the onion to the external layers. At the same time, the onion architecture tells us that all communications should go in the backward direction only, from the upper layers to the inner ones. Violation of this guideline tells us that the domain model is leaking.
 
 > See [Domain Model Isolation - Vladimir](https://enterprisecraftsmanship.com/2016/09/01/domain-model-isolation/)
