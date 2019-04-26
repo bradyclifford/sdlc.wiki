@@ -28,6 +28,19 @@ There are also layers within a .Net Core Application.
 * [How I first Used DDD](https://hackernoon.com/how-i-first-used-domain-driven-design-652814794567)
 * [Service Boundary Identification](https://hackernoon.com/example-of-service-boundaries-identification-e9077c513560)
 
+# Domain vs Anemic
+- First blush it looks like the real thing
+- Connected with the rich relationships and structure that true domain models have
+- But, there is hardly any behavior on the objects, making them little more than bags of getters and setters, or even DTOs.
+
+_Anemic Domain Model_ is just a procedural style design. Anemic entity objects are not real objects because they lack behavior (methods). They only hold data properties and thus it is not object-oriented design. By putting all the behavior out into service objects (the business layer) you essentially end up with spaghetti code or transaction scripts, and therefore you lose the advantages that a domain model provides.
+
+If you only require simply a persistence model, then the _anemic domain model_ is a good fit because you have intentionally created an entity with only data for CRUD purposes.
+
+If you need to tackle the complexity of a domain that has a lot of ever-changing business rules, this _anemic domain model_ becomes an anti-pattern.
+
+> For details, see [Microsofts: Rich Domain Model Vs. Anemic](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/microservice-domain-model#rich-domain-model-versus-anemic-domain-model)
+
 # Domain Layers
 ![](/bradyclifford/sdlc/blob/master/images/ddd-layers.png)
 
