@@ -294,6 +294,8 @@ A domain command and event have a simple DTO, almost.
 * Immutable. Includes a constructor to set the data
 
 # Domain Model Isolation
+You make the code that comprises the core part of your application pure while pushing the side effects and the work with external dependencies.  _Domain model_ is responsible for making business decisions while the app services layer converts those decisions into visible bits, such as changes in the database.
+
 Domain model isolation brings two benefits: it reduces code complexity and enables better testability.
 
 ![](https://i0.wp.com/i.imgur.com/XQh0xYX.png?resize=467%2C225)
@@ -322,11 +324,12 @@ _Example of domain logic in action [GitHub DDDInAction](https://github.com/vkhor
 > See [What is Domain Logic - Vladimir](https://enterprisecraftsmanship.com/2016/08/25/what-is-domain-logic/)
 
 ## When to extract logic into domain model?
-You can notice a pattern in most code bases that adhere to such a guideline. Their execution flow goes as follows:
+You can notice a pattern in most codebases that adhere to such a guideline. Their execution flow goes as follows:
 
 - Prepare all information needed for a business operation: load participating entities from the database and retrieve any required data from other external sources.
 - Execute the operation. The operation consists of one or more business decisions made by the domain model. Those decisions result in either changing the model’s state, generating some artifacts (amountWithCommission value in the sample above), or both.
 - Apply the results of the operation to the outside world.
+
 Only the 1st and the 3rd steps involve the work with external dependencies. The 2nd step is closed under the data retrieved in the first step. The arguments it accepts and the output it generates consist of entities, value objects, and primitive types only.
 
 Note that in simple CRUD applications, there’s no 2nd step because there are no decisions to make. In this case, all operations can be performed solely by application services, no need to delegate them to a domain model. In fact, there can be no rich domain model whatsoever. An anemic domain model would work just fine in such situations.
