@@ -104,9 +104,9 @@ Question? Do value objects contain extensive behavior logic?  Or should those re
 2. Immutable - must not allow them to change during the object’s lifetime
 1. Can't exist without a parent entity owning them; a composition relationship
 1. Compared by value not by identity
-1. Implement equality comparision on the values
+1. Implement equality comparison on the values
 
-You can inherit a `ValueObject` [abstract class](https://enterprisecraftsmanship.com/2017/08/28/value-object-a-better-implementation/) that assists with equality comparisions, but that boxing and reflection is not needed.  Just use ReSharper to code-generate those comparisions.
+You can inherit a `ValueObject` [abstract class](https://enterprisecraftsmanship.com/2017/08/28/value-object-a-better-implementation/) that assists with equality comparisons, but that boxing and reflection is not needed.  Just use ReSharper to code-generate those comparisons.
 
 An example of a _ValueObject_ could be an **address**. It shouldn't matter how many times you create it.  It is the same when compared to another with the same values; always!  It doesn't have an identity. To modify it, your throw away  old and generate a new one. 
 
