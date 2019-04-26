@@ -96,7 +96,20 @@ However, in an application for an electric power utility company, the customer a
 #### [Aggregates](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/microservice-domain-model#the-aggregate-root-or-root-entity-pattern)
 You usually define an aggregate based on the transactions that you need. A classic example is an order that also contains a list of order items. An order item will usually be an entity. But it will be a child entity within the order aggregate, which will also contain the order entity as its root entity, typically called an aggregate root.
 
-The purpose of an aggregate root is to ensure the consistency of the aggregate; it should be the only entry point for updates to the aggregate through methods or operations in the aggregate root class. You should make changes to entities within the aggregate only via the aggregate root. It is the aggregate’s consistency guardian, considering all the invariants and consistency rules you might need to comply with in your aggregate. If you change a child entity or value object independently, the aggregate root cannot ensure that the aggregate is in a valid state. It would be like a table with a loose leg. Maintaining consistency is the main purpose of the aggregate root.
+_The purpose of an aggregate root is to ensure the consistency of the aggregate._
+- It should be the only entry point for updates to the aggregate through methods or operations in the aggregate root class. 
+- You should make changes to entities within the aggregate only via the aggregate root. 
+- Maintaining consistency is the main purpose of the aggregate root. _It is the aggregate’s consistency guardian, considering all the invariants and consistency rules you might need to comply with in your aggregate. If you change a child entity or value object independently, the aggregate root cannot ensure that the aggregate is in a valid state. It would be like a table with a loose leg. 
+
+_Taxonomy of an aggregate root:_
+- Root Entities have global identity.  Entities inside the boundary have local identity, unique only within the Aggregate.
+- Nothing outside the Aggregate boundary can hold a reference to anything inside, except to the root Entity.  The root Entity can hand references to the internal Entities to other objects, but they can only use them transiently (within a single method or block).
+- Only Aggregate Roots can be obtained directly with database queries.  Everything else must be done through traversal.
+- Objects within the Aggregate can hold references to other Aggregate roots.
+- A delete operation must remove everything within the Aggregate boundary all at once
+- When a change to any object within the Aggregate boundary is committed, all invariants of the whole Aggregate must be satisfied.
+
+> See [Strengthening Your Domain a Primer](https://lostechies.com/jimmybogard/2010/02/04/strengthening-your-domain-a-primer/)
 
 ![](/bradyclifford/sdlc/blob/master/images/ddd-aggregates.png)
 
@@ -250,6 +263,7 @@ Isolation is only applicable to _entities_ and _value objects_. They are the hea
 The relationship between Person and Address is fine and doesn’t contradict the concept of domain model isolation. However, you can also see that the Person entity refers to the corresponding repository, and the Address value object uses a location API. Both of these two classes are gateways to the external world, and thus interactions with them break the domain model’s isolation.
 
 ![](https://i2.wp.com/i.imgur.com/NQz3f5H.png?resize=350%2C346)
+
 The relations you see on this diagram point upwards, from the inner core of the onion to the external layers. At the same time, the onion architecture tells us that all communications should go in the backward direction only, from the upper layers to the inner ones. Violation of this guideline tells us that the domain model is leaking.
 
 > See [Domain Model Isolation - Vladimir](https://enterprisecraftsmanship.com/2016/09/01/domain-model-isolation/)
