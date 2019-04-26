@@ -346,9 +346,9 @@ _Example of domain logic in action [GitHub DDDInAction](https://github.com/vkhor
 ## When to extract logic into domain model?
 You can notice a pattern in most codebases that adhere to such a guideline. Their execution flow goes as follows:
 
-- Prepare all information needed for a business operation: load participating entities from the database and retrieve any required data from other external sources.
-- Execute the operation. The operation consists of one or more business decisions made by the domain model. Those decisions result in either changing the model’s state, generating some artifacts (amountWithCommission value in the sample above), or both.
-- Apply the results of the operation to the outside world.
+1. Prepare all information needed for a business operation: load participating entities from the database and retrieve any required data from other external sources.
+1. Execute the operation. The operation consists of one or more business decisions made by the domain model. Those decisions result in either changing the model’s state, generating some artifacts (amountWithCommission value in the sample above), or both.
+1. Apply the results of the operation to the outside world.
 
 Only the 1st and the 3rd steps involve the work with external dependencies. The 2nd step is closed under the data retrieved in the first step. The arguments it accepts and the output it generates consist of entities, value objects, and primitive types only.
 
