@@ -122,6 +122,8 @@ _The purpose of an aggregate root is to ensure the consistency of the aggregate.
 - You should make changes to entities within the aggregate only via the aggregate root. 
 - Maintaining consistency is the main purpose of the aggregate root. _It is the aggregate’s consistency guardian, considering all the invariants and consistency rules you might need to comply with in your aggregate. If you change a child entity or value object independently, the aggregate root cannot ensure that the aggregate is in a valid state. It would be like a table with a loose leg. 
 
+![](https://user-images.githubusercontent.com/8923247/61998036-275c6f00-b067-11e9-8740-e7a98de24622.png)
+
 _Taxonomy of an aggregate root:_
 - Root Entities have global identity.  Entities inside the boundary have local identity, unique only within the Aggregate.
 - Nothing outside the Aggregate boundary can hold a reference to anything inside, except to the root Entity.  The root Entity can hand references to the internal Entities to other objects, but they can only use them transiently (within a single method or block).
