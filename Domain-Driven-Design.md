@@ -29,6 +29,9 @@ There are also layers within a .Net Core Application.
 * [Service Boundary Identification](https://hackernoon.com/example-of-service-boundaries-identification-e9077c513560)
 
 # Domain vs Anemic
+Nothing wrong with using an anemic model for simple business cases.
+
+However, with more complicated business rules, Domain and Anemic models cannot co-exist.
 - First blush it looks like the real thing
 - Connected with the rich relationships and structure that true domain models have
 - But, there is hardly any behavior on the objects, making them little more than bags of getters and setters, or even DTOs.
@@ -87,8 +90,9 @@ if (personObject.IsMale()) { ... }
 `IEquatable` doesn't provide any additional value here. The main use case for this interface is structs: it allows you to avoid unnecessary boxing/unboxing operations. Reference types can just use basic `Equals(object)` method.
 
 #### Domain Objects (Entities)
+1. Focus on behavior, not data!
 1. Has an identity
-1. Use the same unified identifier type across the whoe bounded context for simplicity
+1. Use the same unified identifier type across the whole bounded context for simplicity
 1. Compared by Id, not by value in most cases
 1. Inherits a `BaseEntity` [interface/abstract class](https://enterprisecraftsmanship.com/2014/11/08/domain-object-base-class/) that defines a public `T Id` property and assists with equality comparisions
 1. Try to extract common logic to a _Value Object_ instead
@@ -105,6 +109,7 @@ Question? Do value objects contain extensive behavior logic?  Or should those re
 1. Can't exist without a parent entity owning them; a composition relationship
 1. Compared by value not by identity
 1. Implement equality comparison on the values
+1. Has no impact outside of itself
 
 You can inherit a `ValueObject` [abstract class](https://enterprisecraftsmanship.com/2017/08/28/value-object-a-better-implementation/) that assists with equality comparisons, but that boxing and reflection is not needed.  Just use ReSharper to code-generate those comparisons.
 
