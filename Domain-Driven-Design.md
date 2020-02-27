@@ -157,13 +157,15 @@ Data annotations and the IValidatableObject interface can still be used for mode
 
 Use two-step validation. Use field-level validation on your command Data Transfer Objects (DTOs) and domain-level validation inside your entities. You can do this by returning a result object instead exceptions in order to make it easier to deal with the validation errors.
 
+For validation that needs to take place in both the domain and the UI, you can utilize decorators.
+
 Avoid as much as possible any kind of validation that changes the state of the system and THEN validates. My validation should take place before I attempt to change state, not after.
 
 > Emphasis on moving as much validation as possible into the methods of the domain entities because they are responsible for preventing the entity from ever entering an "invalid state", and remembering that basic data-entry validation ends up getting repeated (not re-used) in the UI layer.
 
 Also, remember to keep a separation between the incoming DTOs that carry command data and actual [command classes](https://enterprisecraftsmanship.com/2019/01/31/cqrs-commands-part-domain-model/).
 
-See [Validate Commands](https://enterprisecraftsmanship.com/2019/02/20/validate-commands-cqrs/) for additional details)
+See [Validate Commands](https://enterprisecraftsmanship.com/2019/02/20/validate-commands-cqrs/) & [Validation and DDD](https://enterprisecraftsmanship.com/posts/validation-and-ddd/) for additional details)
 
 ## [Infrastructure Layer](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/ddd-oriented-microservice#the-application-layer)
 The infrastructure layer is how the data that is initially held in domain entities (in memory) is persisted in databases or another persistent store.
