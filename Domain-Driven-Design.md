@@ -157,6 +157,8 @@ Data annotations and the IValidatableObject interface can still be used for mode
 
 Use two-step validation. Use field-level validation on your command Data Transfer Objects (DTOs) and domain-level validation inside your entities. You can do this by returning a result object instead exceptions in order to make it easier to deal with the validation errors.
 
+Avoid as much as possible any kind of validation that changes the state of the system and THEN validates. My validation should take place before I attempt to change state, not after.
+
 > Emphasis on moving as much validation as possible into the methods of the domain entities because they are responsible for preventing the entity from ever entering an "invalid state", and remembering that basic data-entry validation ends up getting repeated (not re-used) in the UI layer.
 
 Also, remember to keep a separation between the incoming DTOs that carry command data and actual [command classes](https://enterprisecraftsmanship.com/2019/01/31/cqrs-commands-part-domain-model/).
@@ -225,7 +227,7 @@ Since DTOs can not contain behavior, one would assume the transform logic would 
 
 The alternative to deserializing your domain entities is actually to create another kind of DTO. A sort of command object that you feed to an entity factory class in your domain. The approach results in a bunch of extra code an potential for bugs just to maintain a "pure" domain model.
 
-1. DTO assembly should not be the responsiblity of the DTO itself, a domain object, nor a repository
+1. DTO assembly should not be the responsibility of the DTO itself, a domain object, nor a repository
 1. Use something like _Dapper_ to rehydrate domain entities from storage and or even _AutoMapper_ from other boundaries usually doesn't force you to make too many concessions in your class definitions. 
 1. Going from a DTO to a domain entity should be done by the root aggregate and its methods
 
@@ -269,6 +271,7 @@ public IActionResult EditPersonalInfo([FromBody] StudentPersonalInfoDto dto)
 - View commands as serializable method calls
 - View DTOs as data contracts that help you achieve backward compatibility
 - You can use commands in place of DTOs if you don’t need backward compatibility
+- Commands can return a [Result](https://jimmybogard.com/domain-command-patterns-validation/)
 
 > See [Are CQRS Commands part of the Domain Model?](https://enterprisecraftsmanship.com/2019/01/31/cqrs-commands-part-domain-model/) 
 
