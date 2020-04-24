@@ -97,6 +97,15 @@ if (personObject.IsMale()) { ... }
 1. Inherits a `BaseEntity` [interface/abstract class](https://enterprisecraftsmanship.com/2014/11/08/domain-object-base-class/) that defines a public `T Id` property and assists with equality comparisions
 1. Try to extract common logic to a _Value Object_ instead
 
+##### Usages
+Domain objects are class definitions that include the business logic that enables and constrains state changes. Typically when you're just retrieving data for display, you probably wouldn't use your domain model at all. You'd probably just project from your data storage right into a query result DTO.
+
+Say you have a situation where your BFF is supposed to retrieve some data for display to the user. When it calls-through to your service, it probably passes along an ID or search parameters. Your service then may retrieve a fully-fledged domain object from storage, serialize it and return it to your BFF. Your BFF may then deserialize it using the very same domain class definitions. However, in this case, the BFF shouldn't be calling any mutation methods on that domain object; it should treat it as just plain data, in which case, the shape (e.g. the class definitions) is likely to want to diverge from your domain model over time.
+
+Similarly, if your service is exposing your objects directly from your domain model, you wouldn't want to expose that service to any other bounded context, because then you get stuck with the need to maintain backward compatibility with that shape of your model.
+
+That all relates to queries. Commands is where you more likely use your domain model. And there, you want to retrieve the object, mutate it, and persist it within a just one layer of your architecture (i.e. the service, BFF). When processing a command, it can get messy to try to mutate a domain object within a different layer than the one that is doing data access. That's when you get into the problem of validation and maintaining invariants.
+
 #### Value Objects
 ###### [Anemic Domain Model](https://martinfowler.com/bliki/AnemicDomainModel.html)
 
@@ -152,6 +161,8 @@ public interface IRepository<T> where T : IAggregateRoot
 
 #### Domain Model Validation
 Domain model is best kept lean with the use of exceptions in your entity’s behavior methods, or by implementing the _Specification_ and _Notification_ patterns to enforce validation rules.
+
+http://www.kamilgrzybek.com/design/domain-model-validation/
 
 Data annotations and the IValidatableObject interface can still be used for model validation during model binding, prior to the controller’s actions invocation as usual, but that model is meant to be a ViewModel or DTO and that’s an MVC or API concern not a domain model concern.
 
