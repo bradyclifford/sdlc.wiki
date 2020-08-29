@@ -18,6 +18,7 @@ There are also layers within a .Net Core Application.
 * [Three Approaches to DDD](https://www.thereformedprogrammer.net/three-approaches-to-domain-driven-design-with-entity-framework-core/)
 - [Jonathan Oliver - DDD Strategic Design](https://blog.jonathanoliver.com/ddd-strategic-design-core-supporting-and-generic-subdomains/)
 - [Identify Domain Model Boundaries](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/architect-microservice-container-applications/identify-microservice-domain-model-boundaries)
+- [Enforce No Duplicate Names](https://github.com/ardalis/DDD-NoDuplicates?__s=bicsjm3trsetsqnohz8s)
 
 # Definitions
 - Invariant: a function, quantity, or property which remains unchanged when a specified transformation is applied.
