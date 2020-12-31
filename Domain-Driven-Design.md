@@ -297,7 +297,7 @@ Event is something that happened in the past.  A Command is something that is ha
 
 Using domain events makes the concept explicit, because there is a `DomainEvent` and at least one `DomainEventHandler` involved.  Domain events help express, explicitly, the domain rules, based in the ubiquitous language provided by the domain experts. Domain events also enable a better separation of concerns among classes within the same domain.
 
-Domain events are similar to messaging-style events, using AMPQ, a message is always sent asynchronously and communicated across processes and machines. This is useful for integrating multiple Bounded Contexts, microservices, or even different applications. However, with domain events, you want to raise an event from the domain operation you are currently running, but you don't want any side effects to occur within the same domain.
+Domain events are similar to messaging-style events, using AMPQ, a message is always sent asynchronously and communicated across processes and machines. This is useful for integrating multiple Bounded Contexts, microservices, or even different applications. However, with domain events, you want to raise an event from the domain operation you are currently running, but you want any side effects to occur within the same domain.
 
 * Use domain events for inter-application communication only. For inner-application communication, use explicit program flow instead.
 * Dispatch before committing is when you dispatch an event before the database transaction is completed. Avoid this type of domain events as you won’t be able to use it for inter-application communication.
