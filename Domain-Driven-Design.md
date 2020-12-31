@@ -110,8 +110,6 @@ That all relates to queries. Commands is where you more likely use your domain m
 #### Value Objects
 ###### [Anemic Domain Model](https://martinfowler.com/bliki/AnemicDomainModel.html)
 
-Question? Do value objects contain extensive behavior logic?  Or should those reside within entities?
-
 [Value Object](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/microservice-domain-model#the-value-object-pattern) is a full member of your domain mode. The only difference between _Value Object_ and _Entity_ is that _Value Object_ doesn’t have its own identity.  Two _Value Objects_ with the same property set should be considered the same whereas two _Entities_ differ even if their properties match.
 
 1. Has _no_ identity; i.e. no Id property
@@ -120,6 +118,8 @@ Question? Do value objects contain extensive behavior logic?  Or should those re
 1. Compared by value not by identity
 1. Implement equality comparison on the values
 1. Has no impact outside of itself
+
+> [When should a value object be created?](https://enterprisecraftsmanship.com/posts/value-objects-when-to-create-one/)
 
 You can inherit a `ValueObject` [abstract class](https://enterprisecraftsmanship.com/2017/08/28/value-object-a-better-implementation/) that assists with equality comparisons, but that boxing and reflection is not needed.  Just use ReSharper to code-generate those comparisons.
 
@@ -253,6 +253,7 @@ The alternative to deserializing your domain entities is actually to create anot
 
 ### Are CQRS Commands part of the Domain Model?
 So, are CQRS commands part of the domain model? They are.
+![image](https://user-images.githubusercontent.com/8923247/103426517-43771080-4b77-11eb-8ecb-ce43d3b12291.png)
 
 Commands belong to the core domain (just like domain events). They play an important role in the CQRS architecture – they explicitly represent what the clients can do with the application. Just like events represent what the outcome of those actions could be.
 
@@ -309,6 +310,10 @@ Domain events are similar to messaging-style events, using AMPQ, a message is al
 * Event dispatcher is a mediator between event producers and event consumers.
 * Don't merge domain events on the producer side, instead [reduce domain events](https://enterprisecraftsmanship.com/posts/merging-domain-events-dispatching/) in the event dispatcher before dispatching
 
+![image](https://user-images.githubusercontent.com/8923247/103426325-ecbd0700-4b75-11eb-95df-e97a2e3fcb17.png)
+![image](https://user-images.githubusercontent.com/8923247/103426314-d8790a00-4b75-11eb-8fae-8d4417f20509.png)
+![image](https://user-images.githubusercontent.com/8923247/103426392-66ed8b80-4b76-11eb-9be0-33b92c4f74b5.png)
+![image](https://user-images.githubusercontent.com/8923247/103426401-7ff63c80-4b76-11eb-8de4-49ca24edc885.png)
 
 
 *Related Links:*
