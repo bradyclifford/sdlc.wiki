@@ -278,6 +278,7 @@ public IActionResult EditPersonalInfo([FromBody] StudentPersonalInfoDto dto)
 ```
 
 - Commands are part of the core domain model. Just like events
+- Commands shouldn’t have any [invariants attached to them](https://enterprisecraftsmanship.com/posts/validate-commands-cqrs/)
 - Commands represent what the clients can do with the application. Just like events represent what the outcome of those actions could be
 - Commands are what triggers a reaction in the domain model. Events are the result of that reaction
 - Commands follow the push model. Events – the pull one
@@ -295,23 +296,41 @@ Event is something that happened in the past.  A Command is something that is ha
 
 Using domain events makes the concept explicit, because there is a `DomainEvent` and at least one `DomainEventHandler` involved.  Domain events help express, explicitly, the domain rules, based in the ubiquitous language provided by the domain experts. Domain events also enable a better separation of concerns among classes within the same domain.
 
-Domain events are similar to messaging-style events, using AMPQ, a message is always sent asynchronously and communicated across processes and machines. This is useful for integrating multiple Bounded Contexts, microservices, or even different applications. However, with domain events, you want to raise an event from the domain operation you are currently running, but you want any side effects to occur within the same domain.
+Domain events are similar to messaging-style events, using AMPQ, a message is always sent asynchronously and communicated across processes and machines. This is useful for integrating multiple Bounded Contexts, microservices, or even different applications. However, with domain events, you want to raise an event from the domain operation you are currently running, but you don't want any side effects to occur within the same domain.
 
+* Use domain events for inter-application communication only. For inner-application communication, use explicit program flow instead.
+* Dispatch before committing is when you dispatch an event before the database transaction is completed. Avoid this type of domain events as you won’t be able to use it for inter-application communication.
+* Commit before dispatching is when you dispatch an event after the database transaction is completed. This approach is good in most cases. There’s still a small chance of inconsistency with this implementation.
+* Persist domain events along with domain objects if you need 100% consistency and can’t use an ORM. This approach requires more work.
+* Raising a domain event is not the same as dispatching an event
+* Raising a domain event is the responsibility of the domain model and an aggregate root
+* Dispatching a domain event is the responsibility of the application services layer
+* Events are DTOs which should not contain Entities, but can contain Value Objects
+* Event dispatcher is a mediator between event producers and event consumers.
+* Don't merge domain events on the producer side, instead [reduce domain events](https://enterprisecraftsmanship.com/posts/merging-domain-events-dispatching/) in the event dispatcher before dispatching
+
+
+
+*Related Links:*
+- https://enterprisecraftsmanship.com/posts/domain-events-simple-reliable-solution/
+- https://enterprisecraftsmanship.com/posts/merging-domain-events-dispatching/
+
+#### Other tidbits
 * Handling domain events is an application concern
 * Event happens in the past
 * Try to make events idempotent
 * Event's class name should be past-tense verb
-* Domain events always have an event and handler (named specific to the behavior's ubiquitous language)
 * Domain events change things within the same domain, while integration events change things outside the domain or microservice
 * Domain events can be synchronous or asynchronous
+* Integration events always have an event and handler (named specific to the behavior's ubiquitous language)
 * Integration events should always be asynchronous
 * Use eventual consistency between aggregates within the same domain
 
 1. Send a command (for example, CreateOrder).
 1. Receive the command in a command handler.
 1. Handle domain events (within the current process) that will execute an open number of side effects in multiple aggregates or application actions. For example:
-1. Create and send a related integration event to the event bus to propagate states across microservices or trigger external actions like sending an email to the buyer.
-1. Handle other side effects
+  1. Create and send a related integration event to the event bus to propagate states across microservices or trigger external actions like sending an email to the buyer.
+  1. Handle other side effects
 
 ### [Command and Command Handler Pattern](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/microservice-application-layer-implementation-web-api#implement-the-command-and-command-handler-patterns)
 
