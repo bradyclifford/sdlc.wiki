@@ -192,7 +192,12 @@ Separated Interface pattern enables the application layer (in this case, the Web
 ### [Repository Pattern](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/infrastructure-persistence-layer-design)
 * Define one repository per aggregate
 * Updating, aggregate must use its repository, however it is ok to query the database through other channels
-* Use dapper for simple SQL statements in querying, outside of repositories; much more flexible and aren't retricted by the rules from aggregates
+* Use dapper for simple SQL statements in querying, outside of repositories; much more flexible and aren't restricted by the rules from aggregates
+* Should return domain models, not DTOs
+* Should not have save method, this is the responsibility instead of the Unit Of Work
+* Should not return `IQueryable`, use query handlers instead
+
+> **Related**: https://programmingwithmosh.com/net/common-mistakes-with-the-repository-pattern/
 
 One aggregate root per repository
 ```
